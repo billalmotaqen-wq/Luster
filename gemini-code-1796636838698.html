@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galih Billal Mutaqin — Personal Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --maroon-dark: #3B0910;
+            --maroon-primary: #5C141E;
+            --maroon-light: #7D222F;
+            --bg-cream: #FAF7F2;
+            --bg-paper: #F2ECE1;
+            --gold-accent: #B89758;
+            --text-dark: #231F20;
+            --text-muted: #595254;
+            --border-classic: #D8CFC0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            font-family: 'Lora', Georgia, serif;
+            line-height: 1.75;
+            font-size: 16px;
+        }
+
+        h1, h2, h3, .brand-logo {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            color: var(--maroon-dark);
+        }
+
+        header {
+            background-color: var(--bg-cream);
+            border-bottom: 1px solid var(--border-classic);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1.2rem 5%;
+        }
+
+        nav {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            text-decoration: none;
+            color: var(--maroon-primary);
+            border-bottom: 2px solid var(--gold-accent);
+            padding-bottom: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--maroon-primary);
+        }
+
+        .hero {
+            background-color: var(--maroon-primary);
+            color: var(--bg-cream);
+            padding: 6rem 5%;
+            text-align: center;
+            border-bottom: 5px solid var(--gold-accent);
+            position: relative;
+        }
+
+        .hero-inner {
+            max-width: 780px;
+            margin: 0 auto;
+            border: 1px solid rgba(184, 151, 88, 0.45);
+            padding: 3.5rem 2rem;
+        }
+
+        .hero-subtitle {
+            color: var(--gold-accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero h1 {
+            color: var(--bg-cream);
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #EAE2D6;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-style: italic;
+        }
+
+        .btn-classic {
+            display: inline-block;
+            padding: 0.85rem 2.2rem;
+            background-color: transparent;
+            color: var(--bg-cream);
+            border: 1px solid var(--gold-accent);
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-classic:hover {
+            background-color: var(--gold-accent);
+            color: var(--maroon-dark);
+        }
+
+        section {
+            padding: 5rem 5%;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .ornament {
+            width: 80px;
+            height: 2px;
+            background-color: var(--gold-accent);
+            margin: 0.8rem auto 0;
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 3rem;
+            align-items: center;
+            background-color: var(--bg-paper);
+            padding: 3rem;
+            border: 1px solid var(--border-classic);
+        }
+
+        .profile-frame {
+            border: 1px solid var(--maroon-primary);
+            padding: 10px;
+            background-color: var(--bg-cream);
+        }
+
+        .profile-placeholder {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background-color: var(--maroon-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-accent);
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .profile-placeholder span {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            border-bottom: 1px solid var(--gold-accent);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--maroon-primary);
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .timeline-list {
+            border-left: 2px solid var(--maroon-primary);
+            padding-left: 2rem;
+            margin-left: 1rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            width: 12px;
+            height: 12px;
+            background-color: var(--gold-accent);
+            border: 2px solid var(--maroon-primary);
+            border-radius: 50%;
+            position: absolute;
+            left: -2.45rem;
+            top: 0.45rem;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--maroon-light);
+            font-weight: 600;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.35rem;
+            margin: 0.2rem 0 0.5rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .classic-card {
+            background-color: var(--bg-paper);
+            border: 1px solid var(--border-classic);
+            padding: 2.2rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .classic-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--maroon-primary);
+        }
+
+        .card-tag {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--maroon-primary);
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+
+        .classic-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-box {
+            background-color: var(--maroon-dark);
+            color: var(--bg-cream);
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 4px solid var(--gold-accent);
+        }
+
+        .contact-box h2 {
+            color: var(--bg-cream);
+            margin-bottom: 1rem;
+        }
+
+        .contact-box p {
+            color: #D8CFC0;
+            max-width: 550px;
+            margin: 0 auto 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: var(--gold-accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 3px;
+            transition: border-color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            border-bottom-color: var(--gold-accent);
+        }
+
+        footer {
+            background-color: #29050A;
+            color: #A69B9D;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .about-grid { grid-template-columns: 1fr; padding: 1.8rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="brand-logo">G. B. Mutaqin</a>
+            <ul class="nav-links">
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#pengalaman">Pengalaman</a></li>
+                <li><a href="#keahlian">Portofolio & Minat</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-inner">
+            <span class="hero-subtitle">Portofolio & Profil Pribadi</span>
+            <h1>Galih Billal Mutaqin</h1>
+            <p>Mahasiswa Manajemen, Perancang Visual, dan Penggerak Organisasi dengan ketertarikan pada strategi bisnis, tata kelola acara, serta estetika desain minimalis.</p>
+            <a href="#tentang" class="btn-classic">Telusuri Profil</a>
+        </div>
+    </div>
+
+    <section id="tentang">
+        <div class="section-header">
+            <h2>Tentang Saya</h2>
+            <div class="ornament"></div>
+        </div>
+        <div class="about-grid">
+            <div class="profile-frame">
+                <div class="profile-placeholder">
+                    <span>GBM</span>
+                    <small>Jakarta, Indonesia</small>
+                </div>
+            </div>
+            <div class="about-text">
+                <h3>Memadukan Strategi Manajemen & Kreativitas Visual</h3>
+                <p>Halo, saya <strong>Galih Billal Mutaqin</strong>, mahasiswa program studi Manajemen angkatan 2025 di <strong>MNC University</strong> (Manexzone Excellent Class). Saya memiliki ketertarikan mendalam pada analisis keuangan, manajemen strategis, dan pengembangan ekosistem kreatif.</p>
+                <p>Di luar kegiatan akademik, saya aktif memimpin berbagai inisiatif kemahasiswaan, merancang identitas visual yang bersih dan elegan, serta berkontribusi dalam komunitas seni paduan suara dan literasi pasar modal kampus.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pengalaman">
+        <div class="section-header">
+            <h2>Pengalaman & Kepemimpinan</h2>
+            <div class="ornament"></div>
+        </div>
+        <div class="timeline-list">
+            <div class="timeline-item">
+                <span class="timeline-date">2026 — 2027</span>
+                <h3>Vice Project Director — MNCUPhoria Fest 2027</h3>
+                <p>Mengawasi operasional kepanitiaan lintas divisi, penyusunan paket sponsorship, perjanjian kerja sama legal, serta koordinasi kompetisi tingkat eksternal.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">2026</span>
+                <h3>Panitia Inti — Excellent Class Competition (ECC) External</h3>
+                <p>Mengelola mekanisme kompetisi, alur pendaftaran peserta, dan komunikasi mitra sekolah di MNC University serta MNC Tower.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">2026</span>
+                <h3>Creative Media & Visual Communications — KSPM GI BEI & MNCU Nation</h3>
+                <p>Merancang materi komunikasi visual, poster edukasi pasar modal, serta menjaga konsistensi identitas merek organisasi.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="keahlian">
+        <div class="section-header">
+            <h2>Fokus & Karya</h2>
+            <div class="ornament"></div>
+        </div>
+        <div class="cards-grid">
+            <div class="classic-card">
+                <span class="card-tag">Manajemen & Analisis</span>
+                <h3>Riset Bisnis & Keuangan</h3>
+                <p>Analisis laporan keuangan korporasi, perumusan strategi kompetitif, serta studi kelayakan model bisnis dan monetisasi kreatif.</p>
+            </div>
+            <div class="classic-card">
+                <span class="card-tag">Desain & Multimedia</span>
+                <h3>Visual Branding & Editing</h3>
+                <p>Perancangan poster acara, dek presentasi, identitas logo, dan penyuntingan video dengan pendekatan estetika yang bersih dan terstruktur.</p>
+            </div>
+            <div class="classic-card">
+                <span class="card-tag">Seni & Komunitas</span>
+                <h3>Paduan Suara Cantoria</h3>
+                <p>Aktif bernyanyi dan menyusun aransemen musik vokal bersama UKM Paduan Suara Cantoria di MNC University.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="kontak" class="contact-box">
+        <h2>Mari Terhubung</h2>
+        <p>Terbuka untuk diskusi seputar kolaborasi acara, proyek desain visual, maupun studi manajemen.</p>
+        <div class="social-links">
+            <a href="https://instagram.com/algahtn_" target="_blank">Instagram (@algahtn_)</a>
+            <a href="https://github.com/billalmotaqen-wq" target="_blank">GitHub</a>
+            <a href="mailto:emailkamu@example.com">Email</a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Galih Billal Mutaqin. Didesain dengan nuansa Classic Maroon.
+    </footer>
+
+</body>
+</html>
